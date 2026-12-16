@@ -69,6 +69,12 @@
     } else if (ev.t === "status") {
       var r = requests[ev.id];
       if (!r) return;
+      if (ev.status === "void") {
+        delete requests[ev.id];
+        order = order.filter(function (x) { return x !== ev.id; });
+        render(false);
+        return;
+      }
       r.status = ev.status;
       r.table = ev.table || r.table;
       r.note = ev.note || "";
