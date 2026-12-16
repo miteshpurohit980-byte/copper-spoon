@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Copper Spoon — request a table</title>
+<meta name="description" content="Twenty-eight covers in Bandra West. Request a table any hour of the night and front of house answers on the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>The Copper Spoon</b><span>Est. 2014</span></a>
+    <nav>
+      <a href="#request">Request a table</a>
+      <a href="board.html">Front of house</a>
+      <a class="btn btn-brass" href="#request">Book tonight</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Twenty-eight covers · dinner from six</p>
+      <h1>A table, <em>held properly.</em></h1>
+      <p class="lede">Ask for a table at any hour of the night. Front of house picks it up on the pass, and the answer comes back here, not to a voicemail nobody hears until Tuesday.</p>
+      <div class="hero-cta">
+        <a class="btn btn-brass" href="#request">Request a table</a>
+        <a class="btn btn-ghost" href="#how">How the pass works</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Service</dt><dd><em>Tue – Sun</em><br>6pm – 10.30pm</dd></div>
+      <div class="fact"><dt>Kitchen</dt><dd><em>Fourteen tables</em><br>Walk-ins at the bar</dd></div>
+      <div class="fact"><dt>Find us</dt><dd>14 Chapel Lane<br>Bandra West</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="request" id="request">
+  <div class="wrap">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Request a table</h2>
+          <p>About forty seconds. No account, no card.</p>
+        </div>
+        <div class="steps" id="steps">
+          <span data-step="1" class="on">Covers</span>
+          <span data-step="2">Night</span>
+          <span data-step="3">Details</span>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="pane on" id="pane1">
+          <p class="label">How many at the table?</p>
+          <div class="chips" id="covers"></div>
+          <div class="row-end">
+            <p class="fine">Nine or more is booked by the kitchen itself. Ring us and we will build the menu with you.</p>
+            <button class="btn btn-dark" id="next1" disabled>Choose a night →</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane2">
+          <p class="label">Which night?</p>
+          <div class="chips" id="days" style="margin-bottom:20px"></div>
+          <div id="services"></div>
+          <div class="row-end">
+            <button class="linkbtn" data-back="1">← Covers</button>
+            <button class="btn btn-dark" id="next2" disabled>Your details →</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane3">
+          <div class="grid2">
+            <div class="field"><label for="name">Name on the booking</label><input id="name" autocomplete="name" placeholder="Priya Raman"></div>
+            <div class="field"><label for="phone">Mobile, for the confirmation</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="07700 900123"></div>
+          </div>
+          <div class="field"><label for="note">Anything the kitchen should know</label><textarea id="note" rows="2" placeholder="A birthday, an allergy, a pram, a quiet corner."></textarea></div>
+          <div class="row-end">
+            <p class="fine">We hold the table twenty minutes from the sitting time. Front of house answers on this page.</p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="2">← Night</button>
+              <button class="btn btn-brass" id="send">Send to the pass</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane4">
+          <div class="status">
+            <span class="pill" id="pill"><i></i><span id="pillText">On the pass</span></span>
+            <h3 id="statusHead"><span class="spin"></span>Carrying it to the pass…</h3>
+            <p id="statusBody">Your request is on its way to front of house.</p>
+            <p class="ref" id="ref"></p>
+          </div>
+          <div class="row-end">
+            <p class="fine">Keep this page open. The answer lands here the moment the pass picks it up, and we text the number you gave.</p>
+            <button class="linkbtn" id="again">Book another table</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="how-grid">
+      <div><i>One</i><b>You ask</b><p>Covers, night and sitting in three taps, at eleven at night when nobody is standing by the phone.</p></div>
+      <div><i>Two</i><b>It reaches the pass</b><p>Front of house sees the covers and the time on the pass board, with a name and a number, not a voicemail found the next morning.</p></div>
+      <div><i>Three</i><b>You hear back</b><p>A table number, a hold while the book is checked, or an honest no. This page changes by itself either way.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>The Copper Spoon</b> · 14 Chapel Lane, Bandra West · dinner Tuesday to Sunday</div>
+    <div>A working demo built by <a href="https://www.fiverr.com/mitesh_builds">mitesh_builds</a>. The restaurant is invented; the request flow is real.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { covers: null, day: null, time: null, sitting: null, id: null };
+  var stream = null;
+
+  /* ---- covers ---- */
+  var coversEl = $("#covers");
+  [1,2,3,4,5,6,7,8].forEach(function (n) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = (n === 8 ? "8+" : n) + "<small>" + (n === 1 ? "cover" : "covers") + "</small>";
+    b.onclick = function () {
+      state.covers = n;
+      [].forEach.call(coversEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      $("#next1").disabled = false;
+    };
+    coversEl.appendChild(b);
+  });
+
+  /* ---- nights: kitchen is dark on Mondays, and says so ---- */
+  var daysEl = $("#days"), servicesEl = $("#services");
+  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var now = new Date();
+  for (var i = 0; i < 8; i++) {
+    (function (i) {
+      var d = new Date(now.getTime() + i * 86400000);
+      var closed = d.getDay() === 1;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      var head = i === 0 ? "Tonight" : (i === 1 ? "Tomorrow" : DAYS[d.getDay()]);
+      b.innerHTML = head + "<small>" + (closed ? "closed" : d.getDate() + " " + MONTHS[d.getMonth()]) + "</small>";
+      if (closed) { b.disabled = true; b.style.opacity = ".38"; b.style.cursor = "not-allowed"; }
+      b.onclick = function () {
+        state.day = DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+        [].forEach.call(daysEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        arm();
+      };
+      daysEl.appendChild(b);
+    })(i);
+  }
+
+  [{ name: "Early sitting", times: ["6:00","6:30","7:00"] },
+   { name: "Late sitting",  times: ["8:00","8:30","9:00"] }].forEach(function (s) {
+    var p = document.createElement("p");
+    p.className = "label"; p.style.marginTop = "4px"; p.textContent = s.name;
+    servicesEl.appendChild(p);
+    var row = document.createElement("div");
+    row.className = "chips"; row.style.marginBottom = "16px";
+    s.times.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      b.textContent = t;
+      b.onclick = function () {
+        state.time = t; state.sitting = s.name;
+        [].forEach.call(servicesEl.querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        arm();
+      };
+      row.appendChild(b);
+    });
+    servicesEl.appendChild(row);
+  });
+
+  function arm() { $("#next2").disabled = !(state.day && state.time); }
+
+  /* ---- panes ---- */
+  function show(n) {
+    [1,2,3,4].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
+    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === n); });
+    if (n === 4) window.scrollTo({ top: $("#request").offsetTop - 20, behavior: "smooth" });
+  }
+  $("#next1").onclick = function () { show(2); };
+  $("#next2").onclick = function () { show(3); };
+  [].forEach.call(document.querySelectorAll("[data-back]"), function (b) {
+    b.onclick = function () { show(+b.dataset.back); };
+  });
+  $("#again").onclick = function () { location.reload(); };
+
+  /* ---- the answer, as it comes back down the channel ---- */
+  function paint(ev) {
+    var pill = $("#pill"), head = $("#statusHead"), body = $("#statusBody");
+    if (ev.status === "confirmed") {
+      pill.className = "pill ok"; $("#pillText").textContent = "Table held";
+      head.textContent = "Table " + ev.table + ", " + state.time;
+      body.textContent = "Front of house has your table for " + state.covers + ". Give the name " +
+        $("#name").value.trim() + " at the door and they will seat you.";
+    } else if (ev.status === "held") {
+      pill.className = "pill"; $("#pillText").textContent = "Book being checked";
+      head.textContent = "Front of house is checking the book.";
+      body.textContent = ev.note || "The sitting is nearly full. They will come back to you on this page shortly.";
+    } else if (ev.status === "declined") {
+      pill.className = "pill no"; $("#pillText").textContent = "Not this sitting";
+      head.textContent = "The book is full at " + state.time + ".";
+      body.textContent = ev.note || "There is room at the bar, and the early sitting usually has a table. Ask again for another time and it goes straight back on the pass.";
+    }
+  }
+
+  $("#send").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { $("#name").focus(); $("#name").style.borderColor = "#8c2a1e"; return; }
+    if (phone.replace(/\D/g, "").length < 7) { $("#phone").focus(); $("#phone").style.borderColor = "#8c2a1e"; return; }
+
+    state.id = CS.ref("CS");
+    $("#ref").textContent = "Reference " + state.id;
+    $("#pill").className = "pill"; $("#pillText").textContent = "On the pass";
+    $("#statusHead").innerHTML = '<span class="spin"></span>Carrying it to the pass…';
+    $("#statusBody").textContent = "Your request is on its way to front of house.";
+    show(4);
+
+    var request = {
+      t: "request", id: state.id, covers: state.covers, night: state.day,
+      time: state.time, sitting: state.sitting, name: name, phone: phone,
+      note: $("#note").value.trim(), at: Date.now()
+    };
+
+    CS.publish(request).then(function () {
+      $("#statusHead").innerHTML = '<span class="spin"></span>Waiting on the pass…';
+      $("#statusBody").textContent = "Front of house has it. The answer arrives here in a moment.";
+    }).catch(function () {
+      $("#pill").className = "pill no"; $("#pillText").textContent = "Not sent";
+      $("#statusHead").textContent = "That didn't reach the pass.";
+      $("#statusBody").textContent = "The channel is down, not the restaurant. Try once more, or ring 020 7946 0912.";
+    });
+
+    if (!stream) {
+      stream = CS.subscribe(function (ev) {
+        if (ev.t === "status" && ev.id === state.id) paint(ev);
+      });
+    }
+  };
+})();
+</script>
+</body>
+</html>
