@@ -107,8 +107,10 @@
     $("#tFree").textContent = Math.max(0, TABLES - confirmed);
 
     var book = $("#book");
-    if (!order.length) { $("#empty").style.display = "block"; return; }
-    $("#empty").style.display = "none";
+    if (!order.length) {
+      if (!book.querySelector(".empty")) book.innerHTML = emptyMarkup();
+      return;
+    }
 
     var html = order.slice().sort(function (a, b) {
       var ra = requests[a], rb = requests[b];
@@ -130,6 +132,11 @@
     book.innerHTML = html;
   }
 
+  function emptyMarkup() {
+    return '<div class="empty"><b>Nothing on the pass yet tonight.</b>' +
+      'Requests land here the moment a guest asks, with the covers, the sitting and a number to text back.</div>';
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -148,9 +155,7 @@
       ev.table = table;
     }
     b.disabled = true;
-    CS.publish(ev).then(function () {
-      b.textContent = "Sending…";
-    }).catch(function () {
+    CS.publish(ev).catch(function () {
       b.disabled = false;
       b.textContent = "That didn't go through — tap again";
     });
