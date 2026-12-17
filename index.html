@@ -56,9 +56,14 @@
           <span data-step="1" class="on">Covers</span>
           <span data-step="2">Night</span>
           <span data-step="3">Details</span>
+          <span data-step="4">Check</span>
         </div>
       </div>
       <div class="card-body">
+
+        <p style="margin:0 0 20px;padding:14px 16px;border:1px solid rgba(140,42,30,.4);border-left:4px solid #8c2a1e;background:#fdf3ee;border-radius:3px;font-size:14.5px;line-height:1.55;color:#3a231d">
+          <b>This is a demonstration site.</b> The Copper Spoon is an invented restaurant, and anything you send here is published to a public demo channel that anyone with the link can read. Please don't type your real name, number or anything personal. The fields are already filled with sample values, so you can simply click through.
+        </p>
 
         <div class="pane on" id="pane1">
           <p class="label">How many at the table?</p>
@@ -80,21 +85,39 @@
         </div>
 
         <div class="pane" id="pane3">
+          <p class="fine" style="margin:0 0 14px;padding:10px 12px;background:#f6efe4;border-radius:3px;line-height:1.55;max-width:none">Both fields are already filled with sample values: a made-up name and a made-up number. Please keep them invented. This is a demo, not a real booking.</p>
           <div class="grid2">
-            <div class="field"><label for="name">Name on the booking</label><input id="name" autocomplete="name" placeholder="Priya Raman"></div>
-            <div class="field"><label for="phone">Mobile, for the confirmation</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="07700 900123"></div>
+            <div class="field"><label for="name">Name on the booking (sample)</label><input id="name" value="Priya Raman" autocomplete="off" placeholder="Priya Raman"></div>
+            <div class="field"><label for="phone">Mobile, for the confirmation (sample)</label><input id="phone" value="07700 900123" inputmode="tel" autocomplete="off" placeholder="07700 900123"></div>
           </div>
-          <div class="field"><label for="note">Anything the kitchen should know</label><textarea id="note" rows="2" placeholder="A birthday, an allergy, a pram, a quiet corner."></textarea></div>
+          <div class="field"><label for="note">Anything the kitchen should know</label><textarea id="note" rows="2" placeholder="A birthday, a pram, a quiet corner. Invented details only."></textarea></div>
           <div class="row-end">
             <p class="fine">We hold the table twenty minutes from the sitting time. Front of house answers on this page.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
               <button class="linkbtn" data-back="2">← Night</button>
-              <button class="btn btn-brass" id="send">Send to the pass</button>
+              <button class="btn btn-brass" id="check">Check it over →</button>
             </div>
           </div>
         </div>
 
         <div class="pane" id="pane4">
+          <p class="label">Before this goes to the pass</p>
+          <div style="border:1px solid rgba(140,42,30,.35);border-left:4px solid #8c2a1e;background:#fdf3ee;border-radius:3px;padding:14px 16px;margin-bottom:18px">
+            <p style="margin:0 0 8px;font-size:14.5px;line-height:1.55;color:#3a231d"><b>Nothing has been sent yet.</b> This is a demonstration site. The Copper Spoon is an invented restaurant, and this request would be published to a public demo channel that anyone with the link can read. Please don't put your real name, number or anything personal in it.</p>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:#3a231d">The name and number below are samples. Send it as it stands and only samples go out.</p>
+          </div>
+          <dl id="review" style="margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font-size:14.5px"></dl>
+          <div class="row-end">
+            <p class="fine">Nothing leaves this page until you tap send.</p>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="3">← Change the details</button>
+              <button class="linkbtn" id="cancel">Don't send anything</button>
+              <button class="btn btn-brass" id="send">Yes, send the sample request</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane5">
           <div class="status">
             <span class="pill" id="pill"><i></i><span id="pillText">On the pass</span></span>
             <h3 id="statusHead"><span class="spin"></span>Carrying it to the pass…</h3>
@@ -133,7 +156,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -206,9 +229,9 @@
 
   /* ---- panes ---- */
   function show(n) {
-    [1,2,3,4].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
-    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === n); });
-    if (n === 4) window.scrollTo({ top: $("#request").offsetTop - 20, behavior: "smooth" });
+    [1,2,3,4,5].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
+    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === Math.min(n, 4)); });
+    if (n === 5) window.scrollTo({ top: $("#request").offsetTop - 20, behavior: "smooth" });
   }
   $("#next1").onclick = function () { show(2); };
   $("#next2").onclick = function () { show(3); };
@@ -236,21 +259,53 @@
     }
   }
 
+  /* ---- the check before anything leaves the page ---- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function fillReview() {
+    var rows = [
+      ["Covers", state.covers + (state.covers === 1 ? " cover" : " covers")],
+      ["Night", state.day],
+      ["Sitting", state.sitting + " · " + state.time],
+      ["Name", $("#name").value.trim()],
+      ["Number", CS.maskPhone($("#phone").value)],
+      ["Note", $("#note").value.trim() || "nothing"]
+    ];
+    $("#review").innerHTML = rows.map(function (r) {
+      return '<dt style="color:#7a6a5c;letter-spacing:.08em;text-transform:uppercase;font-size:11px;padding-top:4px">' + r[0] + '</dt>' +
+             '<dd style="margin:0">' + esc(r[1]) + '</dd>';
+    }).join("");
+  }
+
+  $("#check").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { show(3); $("#name").focus(); $("#name").style.borderColor = "#8c2a1e"; return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); $("#phone").style.borderColor = "#8c2a1e"; return; }
+    fillReview();
+    show(4);
+  };
+
+  $("#cancel").onclick = function () { show(1); };
+
   $("#send").onclick = function () {
     var name = $("#name").value.trim(), phone = $("#phone").value.trim();
-    if (name.length < 2) { $("#name").focus(); $("#name").style.borderColor = "#8c2a1e"; return; }
-    if (phone.replace(/\D/g, "").length < 7) { $("#phone").focus(); $("#phone").style.borderColor = "#8c2a1e"; return; }
+    if (name.length < 2) { show(3); $("#name").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); return; }
 
     state.id = CS.ref("CS");
     $("#ref").textContent = "Reference " + state.id;
     $("#pill").className = "pill"; $("#pillText").textContent = "On the pass";
     $("#statusHead").innerHTML = '<span class="spin"></span>Carrying it to the pass…';
     $("#statusBody").textContent = "Your request is on its way to front of house.";
-    show(4);
+    show(5);
 
     var request = {
       t: "request", id: state.id, covers: state.covers, night: state.day,
-      time: state.time, sitting: state.sitting, name: name, phone: phone,
+      time: state.time, sitting: state.sitting, name: name, phone: CS.maskPhone(phone),
       note: $("#note").value.trim(), at: Date.now()
     };
 
