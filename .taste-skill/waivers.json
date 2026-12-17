@@ -1,0 +1,17 @@
+[
+ {
+  "check": "scroll-reveal",
+  "target": "div.closing__cta.close--photo > div.section-head--split > a.btn.btn--primary",
+  "reason": "A direct probe at 390 shows the button's colour never changes on scroll; the only transition is the kit system.js action bar sliding in over it, which the house rules require on a place."
+ },
+ {
+  "check": "placeholder",
+  "target": "div.visit-panel > ul.visit__rows > li > span.slot",
+  "reason": "The client asked for these four labelled empty slots (street, phone, station, step-free access) so nothing is invented; the restaurant fills them."
+ },
+ {
+  "check": "hole",
+  "target": "section#drinks",
+  "reason": "The flagged area is the space between drink names and their prices inside the ruled price rows that the place menu recipe asks for; nothing is missing there."
+ }
+]

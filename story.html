@@ -9,13 +9,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The kitchen: The Copper Spoon, Bermondsey">
 <meta property="og:description" content="The kitchen at The Copper Spoon in Bermondsey: two cooks, a stone oven for the bread and one pass, with the menu written twice a week after the market.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="https://miteshpurohit980-byte.github.io/copper-spoon/img/chef.webp">
+<meta property="og:url" content="https://miteshpurohit980-byte.github.io/copper-spoon/story.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e5e1d8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 </head>
 <body>
@@ -30,27 +34,38 @@
       <div class="nav__item"><a class="nav__link" href="visit.html">Visit</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="book.html">Request a table</a></div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Site navigation"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="img/chef.webp" alt="A cook at the pass under heat lamps, plates waiting on the counter in front of him" style="--ly-pos: 50% 45%" fetchpriority="high">
+    <img class="hero__bg" data-phone-fill src="img/dish.webp" alt="A plated first course: a creamy base under shaved beetroot and radish" style="--ly-pos: 50% 50%" fetchpriority="high">
     <div class="wrap"><div class="hero-text"><div class="hero__text">
-      <h1 id="hero-h">The kitchen</h1>
-      <p class="hero__lead">Two cooks, a stone oven for the bread, and one pass where every plate is checked.</p>
+      <h1 id="hero-h">Restaurant kitchen in Bermondsey</h1>
+      <p class="hero__lead">Two cooks, a stone oven for the bread and one pass. Dinner Tuesday to Sunday from 6pm.</p>
       <div class="btn-row"><a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div></div>
   </section>
 
-  <section class="section" id="bread" style="--hm: 2" aria-labelledby="bread-h">
+  <section class="section" id="bread" style="--h: 1; --hm: 2" aria-labelledby="bread-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="bread-h">Bread baked here overnight</h2><p>Rye and wheat, proved in baskets, baked on the stone floor of the oven before service. Mixed at eleven at night, out of the oven by six, cool enough to slice when the doors open.</p></div>
+      <div class="section-head section-head--split"><h2 id="bread-h">The bread oven</h2><p>Mixed the night before, baked on the oven floor before six.</p></div>
       <div class="grid grid--top">
-        <figure class="ph span-5" style="--ar: 4 / 5"><img src="img/oven.webp" alt="Seeded rye loaves on the stone floor of an open bread oven" loading="lazy"></figure>
-        <figure class="ph span-4 start-6" style="--ar: 1 / 1"><img src="img/baskets.webp" alt="Rye dough rising in coiled straw proving baskets on a weathered plank table" loading="lazy"></figure>
-        <figure class="ph span-3 start-10" style="--ar: 4 / 3"><img src="img/bread.webp" alt="Sliced dark bread in a blue bowl with a block of butter on a dark plate" loading="lazy"></figure>
+        <figure class="ph span-4" style="--ar: 4 / 5"><img src="img/oven.webp" alt="Seeded rye loaves on the stone floor of an open bread oven" loading="lazy"></figure>
+        <figure class="ph span-4 start-5" style="--ar: 4 / 5"><img src="img/baskets.webp" alt="Rye dough rising in coiled straw proving baskets on a weathered plank table" loading="lazy"></figure>
+        <figure class="ph span-4 start-9" style="--ar: 4 / 5"><img src="img/bread.webp" alt="Sliced dark bread in a blue bowl with a block of butter on a dark plate" loading="lazy"></figure>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="cooks" style="--h: 1" aria-labelledby="cooks-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head"><h2 id="cooks-h">The kitchen team</h2></div>
+        <p class="t-lead">Two cooks run the kitchen and write the menu twice a week, after the market. Every plate crosses one pass, where it is checked before it goes out to the room.</p>
+        <p><a class="link" href="menu.html">See the menu</a></p>
+      </div>
+      <figure class="ph span-6 start-7" style="--ar: 1 / 1" data-moment="picture-develops"><img src="img/chef.webp" alt="A cook at the pass under heat lamps, plates waiting on the counter" width="853" height="640" loading="lazy"></figure>
     </div>
   </section>
 </main>
@@ -59,21 +74,21 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Eat at the pass</h2><p class="t-lead">The menu changes with what the market gives that morning.</p></div>
+        <div><h2 id="close-h">A menu that follows the market</h2><p class="t-lead">The menu changes with what the market gives that morning.</p></div>
         <a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="img/dish.webp" alt="A plated first course: a creamy base under shaved beetroot and radish" loading="lazy"></div>
+      <div class="close__media"><img src="img/hero.webp" alt="The dining room and bar at The Copper Spoon, tables set for dinner" loading="lazy"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-5 stack-4">
           <address class="footer__address"><a class="link" href="https://www.openstreetmap.org/search?query=Bermondsey%2C%20London">Bermondsey, London</a></address>
           <nav class="footer__nav" aria-label="Footer">
-            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a><a href="board.html">Front of house</a>
+            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a>
           </nav>
         </div>
         <div class="span-5 start-8 stack-4">
-          <h4>Opening hours</h4>
+          <h3>Opening hours</h3>
           <dl class="hours" data-tz="Europe/London" data-assumed>
                 <dt data-days="tue,wed,thu">Tue to Thu</dt><dd>6pm to 10.30pm</dd>
                 <dt data-days="fri,sat">Fri and Sat</dt><dd>6pm to 11pm</dd>
@@ -91,6 +106,7 @@
   </div>
 </footer>
 <nav class="actionbar" aria-label="Quick actions"><a class="btn btn--primary" href="book.html">Request a table</a></nav>
-<script type="module" src="system.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>
