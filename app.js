@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  var CHANNEL = "cs-pass-9wq2m7xk4tz8";
+  var CHANNEL = "cs-pass-pud4mqbxb3d4mu139n5p3bbimbyh";
   var TOPIC = "https://ntfy.envs.net/" + CHANNEL;
 
   function publish(event) {
@@ -34,6 +34,13 @@
     return es;
   }
 
+  /* Nothing a stranger types reaches the relay in full. The board only has to
+     prove that a request arrived, so the number travels as its last three. */
+  function maskPhone(raw) {
+    var d = String(raw == null ? "" : raw).replace(/\D/g, "");
+    return d.length >= 3 ? "sample \u00b7\u00b7\u00b7" + d.slice(-3) : "sample";
+  }
+
   function ref(prefix) {
     var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
     for (var i = 0; i < 4; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
@@ -48,5 +55,5 @@
     return h + ":" + (m < 10 ? "0" + m : m) + " " + ap;
   }
 
-  global.CS = { publish: publish, subscribe: subscribe, ref: ref, clock: clock, CHANNEL: CHANNEL };
+  global.CS = { publish: publish, subscribe: subscribe, ref: ref, clock: clock, maskPhone: maskPhone, CHANNEL: CHANNEL };
 })(window);
