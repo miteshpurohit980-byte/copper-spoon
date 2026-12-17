@@ -44,7 +44,8 @@
   </section>
 
   <section class="section" id="visit" style="--hm: 2" data-place="visit" aria-labelledby="visit-h">
-    <div class="wrap grid grid--top">
+    <div class="wrap">
+      <div class="grid grid--top">
       <div class="span-6">
         <div class="visit-panel">
           <div class="visit__head"><h2 id="visit-h">Visit</h2></div>
@@ -70,6 +71,13 @@
         </div>
       </div>
       <figure class="ph span-6 start-7" style="--ar: 1 / 1"><img src="img/counter.webp" alt="The bar at The Copper Spoon: green stools, timber shelves of bottles and the dining room behind" loading="lazy"></figure>
+      </div>
+      <ul class="numbers">
+        <li><b data-count="28">28</b><span>Covers a night</span></li>
+        <li><b data-count="14">14</b><span>Tables in the room</span></li>
+        <li><b data-count="20">20</b><span>Seats in the private room</span></li>
+        <li><b>6pm</b><span>First sitting, Tuesday to Sunday</span></li>
+      </ul>
     </div>
   </section>
 
@@ -90,13 +98,29 @@
     </div>
   </section>
 
-  <section class="section" id="pass" aria-labelledby="pass-h">
+  <section class="section" id="pass" style="--hm: 2" aria-labelledby="pass-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head"><h2 id="pass-h">Front of house answers on the pass</h2></div>
         <p class="t-lead">A request reaches the pass the moment it is sent, with the covers, the night and the sitting on it. Whoever is on the floor answers it there: a table number, a hold while the book is checked, or a straight no.</p>
         <p>The answer comes back to the guest's page and to the number they left, so nobody is ringing a phone at eleven at night to find out whether they have a table.</p>
         <p>Behind it is the same board the floor works from all evening: covers asked for, tables confirmed, tables free. Nothing is kept in a second book.</p>
+        <div class="flow" id="flow">
+          <div class="flow__track" aria-hidden="true">
+            <span class="flow__line"></span>
+            <span class="flow__stop"></span>
+            <span class="flow__stop"></span>
+            <span class="flow__stop"></span>
+            <span class="flow__dot"></span>
+          </div>
+          <div class="flow__stops">
+            <div><b>Guest page</b><p>Covers, night and sitting, in three taps.</p></div>
+            <div><b>The pass</b><p>The request lands on the board with the number masked.</p></div>
+            <div><b>Answer</b><p>A table number, a hold, or a straight no, back on the page.</p></div>
+          </div>
+          <button class="flow__pause" type="button" id="flowPause" aria-pressed="false">Pause the animation</button>
+        </div>
+
       </div>
       <a class="ph span-6 start-7" href="book.html" style="--ar: 1 / 1"><img src="img/pass.webp" alt="The pass counter: salt, pepper and folded cloths waiting under the kitchen shelves" loading="lazy"></a>
     </div>
@@ -140,5 +164,47 @@
 </footer>
 <nav class="actionbar" aria-label="Quick actions"><a class="btn btn--primary" href="book.html">Request a table</a></nav>
 <script type="module" src="system.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the numbers settle once, when the strip comes into view */
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  function settle(el) { el.textContent = el.getAttribute('data-count'); }
+  if (reduce || !('IntersectionObserver' in window) || !window.requestAnimationFrame) {
+    nums.forEach(settle);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, target = +el.getAttribute('data-count'), t0 = null;
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 900);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(function (el) { io.observe(el); });
+  }
+
+  /* the moving ticket can be stopped */
+  var flow = document.getElementById('flow'), pause = document.getElementById('flowPause');
+  if (flow && pause) {
+    if (reduce) { pause.hidden = true; }
+    pause.addEventListener('click', function () {
+      var paused = flow.classList.toggle('is-paused');
+      pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pause.textContent = paused ? 'Play the animation' : 'Pause the animation';
+    });
+  }
+})();
+</script>
 </body>
 </html>
