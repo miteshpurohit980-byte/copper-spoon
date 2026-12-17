@@ -2859,10 +2859,14 @@ a.ph:hover > img, a.ph:focus-visible > img { transform: scale(1.03); }
 
 /* the page reads as one continuous thing: content sections take the height their content needs,
    the hero keeps the screen, and the space between sections is a rhythm, not a void */
-main > section.section:not(.hero) { height: auto; min-height: 0; padding-top: var(--s-9); padding-bottom: var(--s-9); }
-footer.closing { height: auto; min-height: 0; padding-block: var(--s-9) var(--s-7); }
+main > section.section:not(.hero) { height: auto; min-height: 0; padding-top: var(--s-8); padding-bottom: var(--s-8); }
+footer.closing { height: auto; min-height: 0; padding-block: var(--s-8) var(--s-6); }
 @media (max-width: 639px) {
   .hero--place { --photo: min(430px, 50svh); }
-  main > section.section:not(.hero) { padding-top: var(--s-8); padding-bottom: var(--s-8); }
-  footer.closing { padding-block: var(--s-8) var(--s-6); }
+  main > section.section:not(.hero) { padding-top: var(--s-7); padding-bottom: var(--s-7); }
+  footer.closing { padding-block: var(--s-7) var(--s-6); }
 }
+
+/* the hero ends where its content ends, so the visit block follows it without a dead band */
+.hero.hero--place { height: auto; min-height: 0; padding-bottom: var(--s-7); }
+@media (max-width: 639px) { .hero.hero--place { padding-bottom: var(--s-6); } }
