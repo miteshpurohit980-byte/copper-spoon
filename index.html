@@ -37,7 +37,7 @@
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
     <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="The dining room and bar at The Copper Spoon: bottle shelves behind the counter, a blue banquette and stools at the bar" style="--ly-pos: 50% 58%" fetchpriority="high">
     <div class="wrap"><div class="hero-text"><div class="hero__text">
-      <h1 id="hero-h">Restaurant in Bermondsey, London</h1>
+      <h1 id="hero-h" data-track>Restaurant in Bermondsey, London</h1>
       <p class="hero__lead">Dinner Tuesday to Sunday from 6pm. Fourteen tables, and a private room for twenty.</p>
       <div class="btn-row"><a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div></div>
@@ -70,7 +70,7 @@
           </ul>
         </div>
       </div>
-      <figure class="ph span-6 start-7" style="--ar: 1 / 1"><img src="img/counter.webp" alt="The bar at The Copper Spoon: green stools, timber shelves of bottles and the dining room behind" loading="lazy"></figure>
+      <div class="plan span-6 start-7" id="plan"><svg viewBox="0 0 600 400" role="group" aria-label="Floor plan of the dining room"><rect class="plan__room" x="10" y="10" width="580" height="380"/><rect class="plan__bar" x="60" y="36" width="480" height="30" rx="2"/><text class="plan__label" x="60" y="26">The bar, six stools for walk-ins</text><rect class="plan__table" x="60" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="100" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">1</text><rect class="plan__table" x="220" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="260" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">2</text><rect class="plan__table" x="380" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="420" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">3</text><rect class="plan__table" x="500" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="540" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">4</text><rect class="plan__table" x="60" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="100" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">5</text><rect class="plan__table" x="220" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="260" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">6</text><rect class="plan__table" x="380" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="420" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">7</text><rect class="plan__table" x="500" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="540" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">8</text><rect class="plan__table" x="120" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="160" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">9</text><rect class="plan__table" x="260" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="300" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">10</text><rect class="plan__table" x="400" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="440" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">11</text><rect class="plan__table" x="120" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="160" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">12</text><rect class="plan__table" x="260" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="300" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">13</text><rect class="plan__table" x="400" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="440" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">14</text></svg><p class="plan__label" style="font: 500 12px/1.4 var(--font-text); color: var(--p-muted); margin: 0">Rows of two covers at the bar, four in the middle, six in the private corner.</p><div class="plan__read" id="planRead" aria-live="polite"><b>Fourteen tables</b><p>Hover, tab to, or tap a table to see its covers and whether it is free tonight.</p></div></div>
       </div>
       <ul class="numbers">
         <li><b data-count="28">28</b><span>Covers a night</span></li>
@@ -98,6 +98,14 @@
     </div>
   </section>
 
+
+  <section class="band-words" aria-label="The Copper Spoon in a line">
+    <div class="band-words__track" aria-hidden="true">
+      <span>Dinner from six</span><span>Bread baked overnight</span><span>Fourteen tables</span><span>A room for twenty</span><span>Bermondsey, London</span>
+      <span>Dinner from six</span><span>Bread baked overnight</span><span>Fourteen tables</span><span>A room for twenty</span><span>Bermondsey, London</span>
+    </div>
+    <p class="sr-only">Dinner from six. Bread baked overnight. Fourteen tables. A room for twenty. Bermondsey, London.</p>
+  </section>
   <section class="section" id="pass" style="--hm: 2" aria-labelledby="pass-h">
     <div class="wrap grid grid--top">
       <div class="span-6">

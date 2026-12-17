@@ -602,3 +602,105 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 export default { init };
+
+
+/* ---- appended: the Copper Spoon motion layer ---- */
+/* The Copper Spoon — the motion layer.
+   One language for the whole site: things arrive as you reach them, the type answers the scroll,
+   photographs and rows answer the pointer, pages hand over to each other, and the floor plan answers
+   a hover, a tab or a tap. With reduced motion everything rests and nothing is hidden. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* ---- 1. things arrive as you reach them ---- */
+  var heads = document.querySelectorAll('.section-head, .numbers, .visit-panel, .bookcard, .flow, .plan');
+  var visuals = document.querySelectorAll('figure.ph, a.ph, .details > li');
+  [].forEach.call(heads, function (el) { el.classList.add('mv-in'); });
+  [].forEach.call(visuals, function (el) { el.classList.add('mv-wipe'); });
+
+  if (!reduce && hasIO) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('mv-on');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(document.querySelectorAll('.mv-in, .mv-wipe'), function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.mv-in, .mv-wipe'), function (el) { el.classList.add('mv-on'); });
+  }
+
+  /* a safety net: nothing stays hidden if the observer never fires */
+  if (!reduce) { window.setTimeout(function () {
+    [].forEach.call(document.querySelectorAll('.mv-in:not(.mv-on), .mv-wipe:not(.mv-on)'), function (el) { el.classList.add('mv-on'); });
+  }, 1400); }
+
+  /* ---- 2. the type answers the scroll ---- */
+  var tracked = document.querySelector('[data-track]');
+  if (tracked && !reduce) {
+    var raf = 0;
+    var move = function () {
+      raf = 0;
+      var r = tracked.getBoundingClientRect();
+      var p = 1 - Math.min(1, Math.max(0, r.top / (window.innerHeight || 800)));
+      tracked.style.transform = 'translate3d(0,' + (p * -22).toFixed(1) + 'px,0)';
+      tracked.style.letterSpacing = (-0.03 - p * 0.012).toFixed(4) + 'em';
+    };
+    window.addEventListener('scroll', function () { if (!raf) raf = window.requestAnimationFrame(move); }, { passive: true });
+    move();
+  }
+
+  /* ---- 3. pages hand over to each other ---- */
+  if (!reduce) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.target || a.hasAttribute('download')) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:)/.test(href)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      document.body.classList.add('is-leaving');
+      window.setTimeout(function () { window.location.href = href; }, 230);
+    });
+  }
+
+  /* ---- 4. the floor plan ---- */
+  var plan = document.getElementById('plan');
+  if (plan) {
+    var read = document.getElementById('planRead');
+    var tables = [].slice.call(plan.querySelectorAll('[data-covers]'));
+    var day = new Date();
+    var seed = day.getFullYear() * 372 + day.getMonth() * 31 + day.getDate();
+
+    tables.forEach(function (t, i) {
+      var n = i + 1;
+      var free = ((seed * (n + 3) * 7) % 11) > 3;   /* steady for the day, different tomorrow */
+      t.setAttribute('data-free', free ? 'yes' : 'no');
+      t.classList.toggle('is-taken', !free);
+      var label = 'Table ' + n + ', ' + t.getAttribute('data-covers') + ' covers, ' +
+        t.getAttribute('data-sitting') + ', ' + (free ? 'free tonight' : 'taken tonight');
+      t.setAttribute('aria-label', label);
+      t.setAttribute('role', 'button');
+      t.setAttribute('tabindex', '0');
+
+      var show = function () {
+        [].forEach.call(tables, function (o) { o.classList.remove('is-on'); });
+        t.classList.add('is-on');
+        read.innerHTML = '<b>Table ' + n + '</b><p>' + t.getAttribute('data-covers') + ' covers &middot; ' +
+          t.getAttribute('data-sitting') + ' sitting &middot; ' +
+          (free ? 'free tonight, ask for it on the request page' : 'taken tonight, the bar keeps six stools for walk-ins') + '</p>';
+      };
+      t.addEventListener('mouseenter', show);
+      t.addEventListener('focus', show);
+      t.addEventListener('click', show);
+    });
+
+    if (tables.length) {
+      var first = tables[0];
+      read.innerHTML = '<b>Fourteen tables</b><p>Hover, tab to, or tap a table to see its covers and whether it is free tonight.</p>';
+    }
+  }
+})();

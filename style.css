@@ -2870,3 +2870,62 @@ footer.closing { height: auto; min-height: 0; padding-block: var(--s-8) var(--s-
 /* the hero ends where its content ends, so the visit block follows it without a dead band */
 .hero.hero--place { height: auto; min-height: 0; padding-bottom: var(--s-7); }
 @media (max-width: 639px) { .hero.hero--place { padding-bottom: var(--s-6); } }
+
+/* ================= the motion language ================= */
+/* 1. things arrive as you reach them */
+.mv-in { opacity: 0; transform: translateY(20px); }
+.mv-wipe { clip-path: inset(0 0 100% 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .mv-in { transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+  .mv-wipe { transition: clip-path .95s cubic-bezier(.65,0,.35,1); }
+}
+.mv-in.mv-on { opacity: 1; transform: none; }
+.mv-wipe.mv-on { clip-path: inset(0 0 0 0); }
+
+/* 2. the pointer answers: photographs lift, menu rows shift and warm */
+figure.ph, a.ph { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+figure.ph:hover, a.ph:hover, a.ph:focus-visible { transform: translateY(-3px); }
+figure.ph:hover > img, a.ph:hover > img { transform: scale(1.03); }
+.rows > li { transition: background-color .22s ease, padding-left .22s ease, color .22s ease; }
+.rows > li:hover { background: color-mix(in oklab, var(--p-surface) 70%, transparent); padding-left: 10px; }
+.numbers > li { transition: border-color .25s ease; }
+.numbers > li:hover { border-color: var(--action); }
+
+/* 3. the kinetic type band */
+main > section.band-words { height: auto !important; min-height: 0; display: flex; align-items: center; }
+.band-words { overflow: hidden; border-block: 1px solid var(--line); background: var(--p-surface); padding-block: var(--s-6); }
+.band-words__track { display: flex; width: max-content; will-change: transform;
+  font: var(--display-weight) clamp(28px, 4.2vw, 66px)/1.05 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .band-words__track { animation: words-run 42s linear infinite; } }
+.band-words:hover .band-words__track, .band-words:focus-within .band-words__track { animation-play-state: paused; }
+@keyframes words-run { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.band-words__track span { padding-right: var(--s-7); color: var(--ink); }
+.band-words__track span::after { content: "\00b7"; color: var(--muted); margin-left: var(--s-7); }
+
+/* 4. the floor plan */
+.plan { display: grid; gap: var(--s-4); }
+.plan svg { display: block; width: 100%; height: auto; background: var(--p-surface); }
+.plan__room { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.plan__table { fill: var(--p-bg); stroke: var(--line-strong); stroke-width: 1.5; cursor: pointer;
+  transition: fill .2s ease, stroke .2s ease; }
+.plan__table.is-taken { fill: color-mix(in oklab, var(--p-ink) 13%, var(--p-surface)); }
+.plan__table:hover, .plan__table:focus-visible, .plan__table.is-on { fill: var(--p-accent); stroke: var(--p-accent); }
+.plan__bar { fill: color-mix(in oklab, var(--p-ink) 8%, var(--p-surface)); }
+.plan__label { font: 500 11px/1 var(--font-text); fill: var(--p-muted); }
+.plan__read { min-height: 84px; border-top: 1px solid var(--line-strong); padding-top: var(--s-4); }
+.plan__read b { display: block; font: var(--display-weight) 24px/1.2 var(--font-display); margin-bottom: 4px; }
+.plan__read p { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--p-muted); }
+
+/* 5. pages hand over to each other */
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: page-in .45s ease both; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  body.is-leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease; }
+}
+
+/* 6. reduced motion: everything rests, nothing is hidden */
+@media (prefers-reduced-motion: reduce) {
+  .mv-in, .mv-wipe { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .band-words__track { animation: none !important; }
+  body { animation: none !important; }
+}
