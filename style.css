@@ -2858,21 +2858,6 @@ a.ph:hover > img, a.ph:focus-visible > img { transform: scale(1.03); }
 }
 
 
-/* short laptop screens (1280x720, 1366x768): the kit lets a section grow past its screens from 640 to 1279
-   rather than overlap the next; the same rule from 1280 up, so a booking step or a menu never runs under the
-   next section. Where content fits (1440x900) every section stays exactly its screens. */
-@media (min-width: 1280px) {
-  main > :is(section, .section):not(.hero, .section--hero) {
-    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
-  }
-  :where(main > :is(section, .section):not(.hero, .section--hero)) { display: flex; flex-direction: column; }
-  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { flex: 1 0 auto; height: auto; min-height: 0; }
-}
-/* a short phone (375x667): the closing's two screens grow with their rows instead of clipping the legal line */
-@media (max-width: 639px) {
-  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1fr); }
-}
-
 /* the pointer answers: only a photograph that is a link lifts and zooms */
 a.ph { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 a.ph:hover, a.ph:focus-visible { transform: translateY(-2px); }
@@ -2891,8 +2876,27 @@ a.ph:hover, a.ph:focus-visible { transform: translateY(-2px); }
 .floor__legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-6) 0 var(--s-6); padding: 0; list-style: none; font-size: var(--t-small); color: var(--p-ink); }
 .floor__legend li { display: inline-flex; align-items: center; gap: var(--s-2); }
 .floor__legend svg { width: 22px; height: 16px; flex: none; }
-@media (max-width: 639px) { .visit-panel { background: none; padding: 0; } .footer__address a { display: flex; } .details > li > .ph { aspect-ratio: 2 / 3 !important; } #request .ph { aspect-ratio: 4 / 3 !important; } #hours .pl-photo > img { max-height: none !important; } #drinks .ph, #room > .wrap > .ph { aspect-ratio: 16 / 9; } #room > .wrap > .ph { order: 2; aspect-ratio: 2 / 1; } #room .rows, #room .rows + p { margin-top: var(--s-4) !important; } #drinks .section-head, #room .section-head { margin-bottom: var(--s-3); } #visit .pl-photo { --pl-r: 1.75; } .floor__read { min-height: 0; padding-top: var(--s-3); } .floor__legend { gap: var(--s-2) var(--s-4); } .footer__mark { display: none; } }
+@media (max-width: 639px) { .visit-panel { background: none; padding: 0; } .footer__address a { display: flex; } .floor__read { min-height: 0; padding-top: var(--s-3); } .floor__legend { gap: var(--s-2) var(--s-4); } .footer__mark { display: none; } }
 .floor__read { min-height: 84px; padding-top: var(--s-4); }
 .floor__read b { display: block; font: var(--display-weight) 28px/1.2 var(--font-display); margin-bottom: var(--s-2); }
 .floor__read p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--p-ink); }
 
+
+
+/* ================= flow: sections take the height their content needs =================
+   The owner's call over one-idea-per-screen: no full-screen blocks with white space inside them. One padding
+   value sets the pace (--sec-pad above and below every section, so two sections sit 2 x --sec-pad apart),
+   the first screen is still the hero's, and every second section sits on the surface ground so the eye is
+   carried from band to band instead of dropping from one block to the next. */
+:root { --sec-pad: clamp(40px, 4.5vw, 64px); }
+main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+  height: auto; min-height: 0; display: block; padding-block: var(--sec-pad);
+}
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; min-height: 0; flex: none; }
+footer.closing > .wrap, footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: auto; row-gap: calc(var(--sec-pad) * 1.25); }
+.hero.hero--place { padding-bottom: var(--sec-pad); }
+main > section.section:not(.hero):nth-of-type(even) {
+  background: var(--p-surface); --bg: var(--p-surface); --surface: var(--p-bg); --card: var(--p-bg);
+}
+#room .grid { align-items: center; }
+@media (max-width: 639px) { :root { --sec-pad: 40px; } }
