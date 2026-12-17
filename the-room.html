@@ -9,13 +9,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The private room: The Copper Spoon, Bermondsey">
 <meta property="og:description" content="The private room at The Copper Spoon seats twenty, with three or four courses from the kitchen and the room held for the night.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="https://miteshpurohit980-byte.github.io/copper-spoon/img/room.webp">
+<meta property="og:url" content="https://miteshpurohit980-byte.github.io/copper-spoon/the-room.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e5e1d8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 </head>
 <body>
@@ -30,34 +34,39 @@
       <div class="nav__item"><a class="nav__link" href="visit.html">Visit</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="book.html">Request a table</a></div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Site navigation"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
     <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="The dining room and bar at The Copper Spoon, seen from the tables" style="--ly-pos: 50% 40%" fetchpriority="high">
     <div class="wrap"><div class="hero-text"><div class="hero__text">
-      <h1 id="hero-h">The private room</h1>
-      <p class="hero__lead">Twenty seats off the dining floor, one long table or four small ones.</p>
+      <h1 id="hero-h">Restaurant private room, Bermondsey</h1>
+      <p class="hero__lead">20 seats off the dining floor, from £45 a head, one long table or four small ones.</p>
       <div class="btn-row"><a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div></div>
   </section>
 
-  <section class="section" id="room" style="--hm: 2" aria-labelledby="room-h">
+  <section class="section" id="room" style="--h: 1" aria-labelledby="room-h">
     <div class="wrap grid grid--top">
-      <figure class="ph span-6" style="--ar: 4 / 5"><img src="img/room.webp" alt="The private room: tables set along tall windows, pendant lamps over the bar beyond" loading="lazy"></figure>
-      <div class="span-5 start-8">
-        <div class="section-head"><h2 id="room-h">What the room costs</h2><p>The kitchen cooks the same menu for the room and takes the order in advance, so the first course lands with you.</p></div>
-        <p>Three or four courses, or the whole menu passed round the table. The room is yours for the evening, from the first sitting to the last.</p>
+            <div class="span-6">
+        <div class="section-head"><h2 id="room-h">What the room costs</h2><p>Up to twenty guests, three or four courses ordered ahead, the room yours from six until close.</p></div>
         <ul class="rows" style="margin-top: var(--s-6)">
-          <li><span class="rows__name">Seats</span><span class="rows__value">Up to twenty</span></li>
-          <li><span class="rows__name">Three courses</span><span class="rows__value" data-assumed>£45 a head</span></li>
+                    <li><span class="rows__name">Three courses</span><span class="rows__value" data-assumed>£45 a head</span></li>
           <li><span class="rows__name">Four courses</span><span class="rows__value" data-assumed>£55 a head</span></li>
           <li><span class="rows__name">Wine pairing</span><span class="rows__value" data-assumed>£30 a head</span></li>
           <li><span class="rows__name">Room minimum</span><span class="rows__value" data-assumed>£600 on the night</span></li>
         </ul>
         <p style="margin-top: var(--s-6)"><a class="link" href="book.html">Ask for the room</a></p>
       </div>
+      <figure class="ph span-6 start-7" style="--ar: 1 / 1"><img src="img/room.webp" alt="The private room: tables set along tall windows under pendant lamps" width="853" height="640" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section statement" id="table" data-moment="word-highlight" aria-label="The long table">
+    <div class="wrap">
+      <p class="t-label">The private room</p>
+      <p class="mo-wh__text">One long table for twenty, or four smaller ones, in a room off the dining floor. The kitchen takes your order ahead, so the first course lands <strong>as you sit down</strong>.</p>
     </div>
   </section>
 </main>
@@ -66,21 +75,21 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Twenty seats, one table</h2><p class="t-lead">Say how many and which night; front of house answers on the pass.</p></div>
+        <div><h2 id="close-h">Twenty seats, one table</h2><p class="t-lead">Say how many and which night, and the restaurant answers on the page.</p></div>
         <a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="img/bar.webp" alt="The bar at The Copper Spoon in the evening: pendant lamps over bottles and a marble counter" loading="lazy"></div>
+      <div class="close__media"><img src="img/counter.webp" alt="The bar at The Copper Spoon: green stools, timber shelves of bottles and the dining room behind" loading="lazy"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-5 stack-4">
           <address class="footer__address"><a class="link" href="https://www.openstreetmap.org/search?query=Bermondsey%2C%20London">Bermondsey, London</a></address>
           <nav class="footer__nav" aria-label="Footer">
-            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a><a href="board.html">Front of house</a>
+            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a>
           </nav>
         </div>
         <div class="span-5 start-8 stack-4">
-          <h4>Opening hours</h4>
+          <h3>Opening hours</h3>
           <dl class="hours" data-tz="Europe/London" data-assumed>
                 <dt data-days="tue,wed,thu">Tue to Thu</dt><dd>6pm to 10.30pm</dd>
                 <dt data-days="fri,sat">Fri and Sat</dt><dd>6pm to 11pm</dd>
@@ -98,6 +107,7 @@
   </div>
 </footer>
 <nav class="actionbar" aria-label="Quick actions"><a class="btn btn--primary" href="book.html">Request a table</a></nav>
-<script type="module" src="system.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>

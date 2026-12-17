@@ -4,18 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Copper Spoon: restaurant in Bermondsey, London</title>
-<meta name="description" content="A restaurant in Bermondsey, London. Dinner Tuesday to Sunday from 6pm, fourteen tables and a private room, with table requests answered on the pass.">
+<meta name="description" content="A restaurant in Bermondsey, London. Dinner Tuesday to Sunday from 6pm, fourteen tables and a private room, with table requests answered on the page.">
 <meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Copper Spoon: restaurant in Bermondsey, London">
-<meta property="og:description" content="A restaurant in Bermondsey, London. Dinner Tuesday to Sunday from 6pm, fourteen tables and a private room, with table requests answered on the pass.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:description" content="A restaurant in Bermondsey, London. Dinner Tuesday to Sunday from 6pm, fourteen tables and a private room, with table requests answered on the page.">
+<meta property="og:image" content="https://miteshpurohit980-byte.github.io/copper-spoon/img/hero.webp">
+<meta property="og:url" content="https://miteshpurohit980-byte.github.io/copper-spoon/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e5e1d8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
 </head>
 <body>
@@ -30,25 +34,25 @@
       <div class="nav__item"><a class="nav__link" href="visit.html">Visit</a></div>
     </nav>
     <div class="nav__actions"><a class="btn btn--primary" href="book.html">Request a table</a></div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Site navigation"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
     <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="The dining room and bar at The Copper Spoon: bottle shelves behind the counter, a blue banquette and stools at the bar" style="--ly-pos: 50% 58%" fetchpriority="high">
     <div class="wrap"><div class="hero-text"><div class="hero__text">
-      <h1 id="hero-h" data-track>Restaurant in Bermondsey, London</h1>
+      <h1 id="hero-h">Restaurant in Bermondsey, London</h1>
       <p class="hero__lead">Dinner Tuesday to Sunday from 6pm. Fourteen tables, and a private room for twenty.</p>
       <div class="btn-row"><a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
     </div></div></div>
   </section>
 
-  <section class="section" id="visit" style="--hm: 2" data-place="visit" aria-labelledby="visit-h">
+  <section class="section" id="visit" style="--h: 1" data-place="visit" aria-labelledby="visit-h">
     <div class="wrap">
+      <div class="section-head"><h2 id="visit-h">Visit</h2></div>
       <div class="grid grid--top">
-      <div class="span-6">
+        <div class="span-6">
         <div class="visit-panel">
-          <div class="visit__head"><h2 id="visit-h">Visit</h2></div>
           <div class="visit__cols">
             <div class="visit__col stack-4">
               <address class="visit__address">Bermondsey<br>London</address>
@@ -63,28 +67,30 @@
               </dl>
             </div>
           </div>
-          <ul class="visit__rows">
-            <li><span>Walk-ins</span><span>Six stools at the bar, no booking</span></li>
-            <li><span>Held for you</span><span>Twenty minutes from the sitting time</span></li>
-            <li><span>Private room</span><span>Up to twenty, booked ahead</span></li>
-          </ul>
         </div>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" data-moment="picture-develops"><img src="img/counter.webp" alt="The bar at The Copper Spoon: green stools, timber shelves of bottles and the dining room behind" loading="lazy"></figure>
       </div>
-      <div class="plan span-6 start-7" id="plan"><svg viewBox="0 0 600 400" role="group" aria-label="Floor plan of the dining room"><rect class="plan__room" x="10" y="10" width="580" height="380"/><rect class="plan__bar" x="60" y="36" width="480" height="30" rx="2"/><text class="plan__label" x="60" y="26">The bar, six stools for walk-ins</text><rect class="plan__table" x="60" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="100" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">1</text><rect class="plan__table" x="220" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="260" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">2</text><rect class="plan__table" x="380" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="420" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">3</text><rect class="plan__table" x="500" y="100" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="540" y="129" text-anchor="middle" style="font-size:11px;pointer-events:none">4</text><rect class="plan__table" x="60" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="100" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">5</text><rect class="plan__table" x="220" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="260" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">6</text><rect class="plan__table" x="380" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="420" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">7</text><rect class="plan__table" x="500" y="180" width="80" height="48" rx="2" data-covers="2" data-sitting="Early"/><text class="plan__label" x="540" y="209" text-anchor="middle" style="font-size:11px;pointer-events:none">8</text><rect class="plan__table" x="120" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="160" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">9</text><rect class="plan__table" x="260" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="300" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">10</text><rect class="plan__table" x="400" y="260" width="80" height="48" rx="2" data-covers="4" data-sitting="Late"/><text class="plan__label" x="440" y="289" text-anchor="middle" style="font-size:11px;pointer-events:none">11</text><rect class="plan__table" x="120" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="160" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">12</text><rect class="plan__table" x="260" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="300" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">13</text><rect class="plan__table" x="400" y="330" width="80" height="48" rx="2" data-covers="6" data-sitting="Late"/><text class="plan__label" x="440" y="359" text-anchor="middle" style="font-size:11px;pointer-events:none">14</text></svg><p class="plan__label" style="font: 500 12px/1.4 var(--font-text); color: var(--p-muted); margin: 0">Rows of two covers at the bar, four in the middle, six in the private corner.</p><div class="plan__read" id="planRead" aria-live="polite"><b>Fourteen tables</b><p>Hover, tab to, or tap a table to see its covers and whether it is free tonight.</p></div></div>
-      </div>
-      <ul class="numbers">
-        <li><b data-count="28">28</b><span>Covers a night</span></li>
-        <li><b data-count="14">14</b><span>Tables in the room</span></li>
-        <li><b data-count="20">20</b><span>Seats in the private room</span></li>
-        <li><b>6pm</b><span>First sitting, Tuesday to Sunday</span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="section" id="menu" style="--hm: 2" aria-labelledby="menu-h">
+  <section class="section" id="room" style="--h: 1" aria-labelledby="room-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="section-head"><h2 id="room-h">The dining room tonight</h2><p>46 seats, six bar stools for walk-ins and a private room for twenty.</p></div>
+          <ul class="floor__legend"><li><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" style="fill: var(--p-bg); stroke: var(--p-muted)" stroke-width="1.5"/></svg>Free</li><li><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" style="fill: url(#floor-hatch); stroke: var(--p-muted)" stroke-width="1.5"/></svg>Booked tonight</li><li><svg viewBox="0 0 22 16" aria-hidden="true"><rect x="2" y="2" width="18" height="12" style="fill: var(--p-bg); stroke: var(--p-ink)" stroke-width="3"/></svg>Picked</li></ul>
+          <div class="floor__read" id="floorRead" aria-live="polite"><b id="floor-sum">Fourteen tables</b><p id="floorText">Tap a table for its seats.</p></div>
+        </div>
+        <div class="floor span-6 start-7" id="floor"><svg viewBox="0 0 400 410" aria-hidden="true"><defs><pattern id="floor-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill: color-mix(in oklab, var(--p-ink) 13%, var(--p-surface))"/><line x1="0" y1="0" x2="0" y2="8" style="stroke: var(--p-muted)" stroke-width="3"/></pattern></defs><rect class="floor__room" x="4" y="4" width="392" height="402"/><text class="floor__label floor__label--small" x="24" y="30">Bar, six stools for walk-ins</text><rect class="floor__bar" x="24" y="40" width="352" height="22" rx="2"/><rect class="floor__table" aria-hidden="true" x="24" y="84" width="64" height="56" rx="2" data-table="1" data-seats="2"/><text class="floor__label" x="56" y="118" text-anchor="middle">1</text><rect class="floor__table" aria-hidden="true" x="120" y="84" width="64" height="56" rx="2" data-table="2" data-seats="2"/><text class="floor__label" x="152" y="118" text-anchor="middle">2</text><rect class="floor__table" aria-hidden="true" x="216" y="84" width="64" height="56" rx="2" data-table="3" data-seats="2"/><text class="floor__label" x="248" y="118" text-anchor="middle">3</text><rect class="floor__table" aria-hidden="true" x="312" y="84" width="64" height="56" rx="2" data-table="4" data-seats="2"/><text class="floor__label" x="344" y="118" text-anchor="middle">4</text><rect class="floor__table" aria-hidden="true" x="24" y="164" width="64" height="56" rx="2" data-table="5" data-seats="2"/><text class="floor__label" x="56" y="198" text-anchor="middle">5</text><rect class="floor__table" aria-hidden="true" x="120" y="164" width="64" height="56" rx="2" data-table="6" data-seats="2"/><text class="floor__label" x="152" y="198" text-anchor="middle">6</text><rect class="floor__table" aria-hidden="true" x="216" y="164" width="64" height="56" rx="2" data-table="7" data-seats="2"/><text class="floor__label" x="248" y="198" text-anchor="middle">7</text><rect class="floor__table" aria-hidden="true" x="312" y="164" width="64" height="56" rx="2" data-table="8" data-seats="2"/><text class="floor__label" x="344" y="198" text-anchor="middle">8</text><rect class="floor__table" aria-hidden="true" x="24" y="244" width="88" height="56" rx="2" data-table="9" data-seats="4"/><text class="floor__label" x="68" y="278" text-anchor="middle">9</text><rect class="floor__table" aria-hidden="true" x="156" y="244" width="88" height="56" rx="2" data-table="10" data-seats="4"/><text class="floor__label" x="200" y="278" text-anchor="middle">10</text><rect class="floor__table" aria-hidden="true" x="288" y="244" width="88" height="56" rx="2" data-table="11" data-seats="4"/><text class="floor__label" x="332" y="278" text-anchor="middle">11</text><rect class="floor__table" aria-hidden="true" x="24" y="324" width="104" height="56" rx="2" data-table="12" data-seats="6"/><text class="floor__label" x="76" y="358" text-anchor="middle">12</text><rect class="floor__table" aria-hidden="true" x="148" y="324" width="104" height="56" rx="2" data-table="13" data-seats="6"/><text class="floor__label" x="200" y="358" text-anchor="middle">13</text><rect class="floor__table" aria-hidden="true" x="272" y="324" width="104" height="56" rx="2" data-table="14" data-seats="6"/><text class="floor__label" x="324" y="358" text-anchor="middle">14</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu" style="--h: 1; --hm: 2" aria-labelledby="menu-h">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <div><h2 id="menu-h">The menu</h2><p>Three courses, changed with the market. Bread is baked here each morning.</p></div>
+        <div><h2 id="menu-h">The menu</h2><p>Three courses, changed with the market. Bread is baked here every afternoon.</p></div>
         <a class="link" href="menu.html">Full menu</a>
       </div>
       <div class="grid grid--top">
@@ -92,68 +98,34 @@
         <div class="span-4 start-5"><p class="t-label">Main courses</p><ul class="rows"><li><span class="rows__name">Hake, mussels, cider</span><span class="rows__value" data-assumed>£24</span></li><li><span class="rows__name">Aged beef, bone marrow</span><span class="rows__value" data-assumed>£32</span></li><li><span class="rows__name">Hispi cabbage, brown butter</span><span class="rows__value" data-assumed>£19</span></li><li><span class="rows__name">Duck leg, damson, mustard</span><span class="rows__value" data-assumed>£26</span></li></ul></div>
         <div class="span-4 start-9"><p class="t-label">Puddings</p><ul class="rows"><li><span class="rows__name">Burnt honey custard</span><span class="rows__value" data-assumed>£8.50</span></li><li><span class="rows__name">Chocolate tart, crème fraîche</span><span class="rows__value" data-assumed>£9</span></li><li><span class="rows__name">Poached pear, ginger</span><span class="rows__value" data-assumed>£8</span></li><li><span class="rows__name">Cheese, oat crackers</span><span class="rows__value" data-assumed>£11</span></li></ul></div>
       </div>
-      <div style="margin-top: var(--s-7)">
-        <ul class="details"><li><figure class="ph" style="--ar: 1 / 1"><img src="img/produce.webp" alt="A wire basket of courgettes, tomatoes and squash on a dark wooden counter" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/bread.webp" alt="Sliced dark bread in a blue bowl with a block of butter on a dark plate" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/oven.webp" alt="Seeded rye loaves on the stone floor of an open bread oven" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/dish.webp" alt="A plated first course: a creamy base under shaved beetroot and radish" loading="lazy"></figure></li></ul>
+      <div style="margin-top: var(--s-4)">
+        <ul class="details"><li><figure class="ph" style="--ar: 1 / 1"><img src="img/produce.webp" alt="A wire basket of courgettes, tomatoes and squash on a dark wooden counter" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/bread.webp" alt="Sliced dark bread in a blue bowl with a block of butter on a dark plate" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/oven.webp" alt="Seeded rye loaves on the stone floor of an open bread oven" loading="lazy"></figure></li><li><figure class="ph" style="--ar: 1 / 1"><img src="img/baskets.webp" alt="Rye dough rising in coiled straw proving baskets on a weathered plank table" loading="lazy"></figure></li></ul>
       </div>
     </div>
   </section>
 
 
-  <section class="band-words" aria-label="The Copper Spoon in a line">
-    <div class="band-words__track" aria-hidden="true">
-      <span>Dinner from six</span><span>Bread baked overnight</span><span>Fourteen tables</span><span>A room for twenty</span><span>Bermondsey, London</span>
-      <span>Dinner from six</span><span>Bread baked overnight</span><span>Fourteen tables</span><span>A room for twenty</span><span>Bermondsey, London</span>
-    </div>
-    <p class="sr-only">Dinner from six. Bread baked overnight. Fourteen tables. A room for twenty. Bermondsey, London.</p>
-  </section>
-  <section class="section" id="pass" style="--hm: 2" aria-labelledby="pass-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head"><h2 id="pass-h">Front of house answers on the pass</h2></div>
-        <p class="t-lead">A request reaches the pass the moment it is sent, with the covers, the night and the sitting on it. Whoever is on the floor answers it there: a table number, a hold while the book is checked, or a straight no.</p>
-        <p>The answer comes back to the guest's page and to the number they left, so nobody is ringing a phone at eleven at night to find out whether they have a table.</p>
-        <p>Behind it is the same board the floor works from all evening: covers asked for, tables confirmed, tables free. Nothing is kept in a second book.</p>
-        <div class="flow" id="flow">
-          <div class="flow__track" aria-hidden="true">
-            <span class="flow__line"></span>
-            <span class="flow__stop"></span>
-            <span class="flow__stop"></span>
-            <span class="flow__stop"></span>
-            <span class="flow__dot"></span>
-          </div>
-          <div class="flow__stops">
-            <div><b>Guest page</b><p>Covers, night and sitting, in three taps.</p></div>
-            <div><b>The pass</b><p>The request lands on the board with the number masked.</p></div>
-            <div><b>Answer</b><p>A table number, a hold, or a straight no, back on the page.</p></div>
-          </div>
-          <button class="flow__pause" type="button" id="flowPause" aria-pressed="false">Pause the animation</button>
-        </div>
-
-      </div>
-      <a class="ph span-6 start-7" href="book.html" style="--ar: 1 / 1"><img src="img/pass.webp" alt="The pass counter: salt, pepper and folded cloths waiting under the kitchen shelves" loading="lazy"></a>
-    </div>
-  </section>
 </main>
 
 <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Book a table for dinner</h2><p class="t-lead">Covers, night and sitting in three taps, answered on the pass.</p></div>
+        <div><h2 id="close-h">Book a table for dinner</h2><p class="t-lead">How many, which night and what time, in three taps. The answer comes back on the page.</p></div>
         <a class="btn btn--primary" href="book.html">Request a table<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="img/bar.webp" alt="The bar at The Copper Spoon in the evening: pendant lamps over bottles and a marble counter" loading="lazy"></div>
+      <div class="close__media"><img src="img/dish.webp" alt="A plated first course: a creamy base under shaved beetroot and radish" loading="lazy"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-5 stack-4">
           <address class="footer__address"><a class="link" href="https://www.openstreetmap.org/search?query=Bermondsey%2C%20London">Bermondsey, London</a></address>
           <nav class="footer__nav" aria-label="Footer">
-            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a><a href="board.html">Front of house</a>
+            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a>
           </nav>
         </div>
         <div class="span-5 start-8 stack-4">
-          <h4>Opening hours</h4>
+          <h3>Opening hours</h3>
           <dl class="hours" data-tz="Europe/London" data-assumed>
                 <dt data-days="tue,wed,thu">Tue to Thu</dt><dd>6pm to 10.30pm</dd>
                 <dt data-days="fri,sat">Fri and Sat</dt><dd>6pm to 11pm</dd>
@@ -171,47 +143,59 @@
   </div>
 </footer>
 <nav class="actionbar" aria-label="Quick actions"><a class="btn btn--primary" href="book.html">Request a table</a></nav>
-<script type="module" src="system.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
 
+<script src="app.js"></script>
 <script>
 (function () {
   "use strict";
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the floor plan reads the same channel as the pass board: a table confirmed there shows booked here */
+  var tables = [].slice.call(document.querySelectorAll("#floor [data-table]"));
+  var sum = document.getElementById("floor-sum"), out = document.getElementById("floorText");
+  var today = CS.london().date, p = today.split("-");
+  var closed = new Date(Date.UTC(+p[0], p[1] - 1, +p[2])).getUTCDay() === 1;
+  var booked = {}, picked = null;
 
-  /* the numbers settle once, when the strip comes into view */
-  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
-  function settle(el) { el.textContent = el.getAttribute('data-count'); }
-  if (reduce || !('IntersectionObserver' in window) || !window.requestAnimationFrame) {
-    nums.forEach(settle);
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, target = +el.getAttribute('data-count'), t0 = null;
-        function step(ts) {
-          if (!t0) t0 = ts;
-          var p = Math.min(1, (ts - t0) / 900);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = '0';
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    nums.forEach(function (el) { io.observe(el); });
+  function describe(t) {
+    var n = +t.getAttribute("data-table"), seats = t.getAttribute("data-seats");
+    if (closed) return "Table " + n + " seats " + seats + ". Closed on Mondays; dinner Tuesday to Sunday from 6pm.";
+    if (booked[n]) return "Table " + n + " seats " + seats + ". Booked tonight at " + booked[n].join(" and ") + ".";
+    return "Table " + n + " seats " + seats + ". Free tonight: request a table and the restaurant seats you at one that fits your party.";
   }
-
-  /* the moving ticket can be stopped */
-  var flow = document.getElementById('flow'), pause = document.getElementById('flowPause');
-  if (flow && pause) {
-    if (reduce) { pause.hidden = true; }
-    pause.addEventListener('click', function () {
-      var paused = flow.classList.toggle('is-paused');
-      pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      pause.textContent = paused ? 'Play the animation' : 'Pause the animation';
+  function paint() {
+    var taken = [];
+    tables.forEach(function (t) {
+      var n = +t.getAttribute("data-table");
+      t.classList.toggle("is-taken", !!booked[n]);
+      t.classList.toggle("is-closed", closed);
+      if (booked[n]) taken.push(n);
     });
+    if (picked) { out.textContent = describe(picked); return; }
+    sum.textContent = "Fourteen tables, 46 seats";
+    out.textContent = closed ? "Closed tonight: dinner Tuesday to Sunday from 6pm." :
+      (14 - taken.length) + " free tonight" + (taken.length ? "; booked: table " + taken.join(", ") + "." : ".") +
+      " Tap a table for its seats.";
   }
+  function pick(t) {
+    tables.forEach(function (o) { o.classList.toggle("is-on", o === t); });
+    picked = t;
+    sum.textContent = "Table " + t.getAttribute("data-table");
+    out.textContent = describe(t);
+  }
+  tables.forEach(function (t) {
+    t.addEventListener("mouseenter", function () { pick(t); });
+    t.addEventListener("click", function () { pick(t); });
+  });
+  if (!closed) CS.ledger(function (all) {
+    booked = {};
+    Object.keys(all).forEach(function (id) {
+      var r = all[id];
+      if (r.status === "confirmed" && r.req.date === today) (booked[r.table] = booked[r.table] || []).push(r.req.time);
+    });
+    paint();
+  });
+  paint();
 })();
 </script>
 </body>
