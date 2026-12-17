@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request a table: The Copper Spoon, Bermondsey</title>
+<meta name="description" content="Ask The Copper Spoon in Bermondsey for a table: covers, night and sitting in three taps, answered on the pass and on the page.">
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a table: The Copper Spoon, Bermondsey">
+<meta property="og:description" content="Ask The Copper Spoon in Bermondsey for a table: covers, night and sitting in three taps, answered on the pass and on the page.">
+<meta property="og:image" content="img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e5e1d8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="petal" aria-hidden="true"></span>The Copper Spoon</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="menu.html">Menu</a></div>
+      <div class="nav__item"><a class="nav__link" href="the-room.html">The room</a></div>
+      <div class="nav__item"><a class="nav__link" href="story.html">Kitchen</a></div>
+      <div class="nav__item"><a class="nav__link" href="visit.html">Visit</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="book.html">Request a table</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="img/pass.webp" alt="The pass counter: salt, pepper and folded cloths waiting under the kitchen shelves" style="--ly-pos: 50% 50%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text"><div class="hero__text">
+      <h1 id="hero-h">Request a table</h1>
+      <p class="hero__lead">Covers, night and sitting in three taps. Front of house answers on the pass, and the answer lands on this page.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#request">Start the request<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div></div>
+  </section>
+
+  <section class="section" id="request" style="--h: 1; --hm: 2" aria-labelledby="request-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="request-h">Covers, night and sitting</h2><p>About forty seconds. No account, no card, no call.</p></div>
+      <p class="demo-note"><b>This is a demonstration site.</b> The Copper Spoon is an invented restaurant, and anything you send here is published to a public demo channel that anyone with the link can read. Please don't type your real name, number or anything personal. The fields are already filled with sample values, so you can click straight through.</p>
+      <div class="bookcard">
+        <div class="bookcard__head">
+          <div>
+            <h3 class="t-card">Table request</h3>
+            <p class="fine">Front of house answers on this page.</p>
+          </div>
+          <div class="steps" id="steps">
+            <span data-step="1" class="on">Covers</span>
+            <span data-step="2">Night</span>
+            <span data-step="3">Details</span>
+            <span data-step="4">Check</span>
+          </div>
+        </div>
+
+        <div class="pane on" id="pane1">
+          <p class="label">How many at the table?</p>
+          <div class="chips" id="covers"></div>
+          <div class="row-end">
+            <p class="fine">Nine or more is booked with the kitchen directly. Ask for the private room and we will build the menu with you.</p>
+            <button class="btn btn--primary" id="next1" type="button" disabled>Choose a night</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane2">
+          <p class="label">Which night?</p>
+          <div class="chips" id="days" style="margin-bottom: var(--s-4)"></div>
+          <div id="services"></div>
+          <div class="row-end">
+            <button class="linkbtn" data-back="1" type="button">Back to covers</button>
+            <button class="btn btn--primary" id="next2" type="button" disabled>Add your details</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pane3">
+          <div class="field">
+            <label for="name">Name on the booking (sample)</label>
+            <input id="name" value="Priya Raman" autocomplete="off" placeholder="Priya Raman">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile, for the confirmation (sample)</label>
+            <input id="phone" value="07700 900123" inputmode="tel" autocomplete="off" placeholder="07700 900123">
+          </div>
+          <div class="field">
+            <label for="note">Anything the kitchen should know</label>
+            <textarea id="note" rows="2" placeholder="A birthday, a pram, a quiet corner. Invented details only."></textarea>
+          </div>
+          <div class="row-end">
+            <p class="fine">The table is held twenty minutes from the sitting time.</p>
+            <div style="display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="2" type="button">Back to the night</button>
+              <button class="btn btn--primary" id="check" type="button">Check it over</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane4">
+          <p class="label">Before this goes to the pass</p>
+          <p class="demo-note" style="margin-bottom: var(--s-5)"><b>Nothing has been sent yet.</b> The name and number below are samples. Send it as it stands and only samples go out to the public demo channel.</p>
+          <dl id="review"></dl>
+          <div class="row-end">
+            <p class="fine">Nothing leaves this page until you press send.</p>
+            <div style="display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap">
+              <button class="linkbtn" data-back="3" type="button">Change the details</button>
+              <button class="linkbtn" id="cancel" type="button">Don't send anything</button>
+              <button class="btn btn--primary" id="send" type="button">Send the sample request</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane5">
+          <div class="status">
+            <span class="pill" id="pill"><span id="pillText">On the pass</span></span>
+            <h3 id="statusHead"><span class="spin"></span>Carrying it to the pass&hellip;</h3>
+            <p id="statusBody">Your request is on its way to front of house.</p>
+            <p class="ref" id="ref"></p>
+          </div>
+          <div class="row-end">
+            <p class="fine">Keep this page open. The answer lands here the moment the pass picks it up.</p>
+            <button class="linkbtn" id="again" type="button">Book another table</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">See the pass board</h2><p class="t-lead">Every request lands on the board the moment it is sent, with the number masked to its last three digits.</p></div>
+        <a class="btn btn--primary" href="board.html">Open the pass board<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="img/dish.webp" alt="A plated first course: a creamy base under shaved beetroot and radish" loading="lazy"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <address class="footer__address"><a class="link" href="https://www.openstreetmap.org/search?query=Bermondsey%2C%20London">Bermondsey, London</a></address>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="menu.html">Menu</a><a href="the-room.html">The room</a><a href="story.html">Kitchen</a><a href="visit.html">Visit</a><a href="board.html">Front of house</a>
+          </nav>
+        </div>
+        <div class="span-5 start-8 stack-4">
+          <h4>Opening hours</h4>
+          <dl class="hours" data-tz="Europe/London" data-assumed>
+                <dt data-days="tue,wed,thu">Tue to Thu</dt><dd>6pm to 10.30pm</dd>
+                <dt data-days="fri,sat">Fri and Sat</dt><dd>6pm to 11pm</dd>
+                <dt data-days="sun">Sun</dt><dd>6pm to 9.30pm</dd>
+                <dt data-days="mon">Mon</dt><dd>Closed</dd>
+              </dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 The Copper Spoon &middot; a working demo by <a class="link" href="https://www.fiverr.com/mitesh_builds">mitesh_builds</a>. The restaurant is fictional; the table request really sends.</span>
+        <details class="credits"><summary>Photographs via Wikimedia Commons and Stocksnap</summary><p>Dining room by Premeditated Chaos, CC BY-SA 4.0; bar counter by Beno&icirc;t Prieur, CC0; bread by Friedrich Haag, CC BY-SA 4.0; produce by Brooke Cagle, CC0; rye loaves by Johann Jaritz, CC BY-SA 3.0 AT; proving baskets by Wald1siedel, CC BY-SA 4.0. Private room, pass, plated dish, chef and bar by Stocksnap contributors, CC0.</p></details>
+      </div>
+      <p class="footer__mark" aria-hidden="true">The Copper Spoon</p>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions"><a class="btn btn--primary" href="book.html">Request a table</a></nav>
+<script src="app.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { covers: null, day: null, time: null, sitting: null, id: null };
+  var stream = null;
+
+  var coversEl = $("#covers");
+  [1,2,3,4,5,6,7,8].forEach(function (n) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = (n === 8 ? "8+" : n) + "<small>" + (n === 1 ? "cover" : "covers") + "</small>";
+    b.onclick = function () {
+      state.covers = n;
+      [].forEach.call(coversEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      $("#next1").disabled = false;
+    };
+    coversEl.appendChild(b);
+  });
+
+  var daysEl = $("#days"), servicesEl = $("#services");
+  var DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var now = new Date();
+  for (var i = 0; i < 8; i++) {
+    (function (i) {
+      var d = new Date(now.getTime() + i * 86400000);
+      var closed = d.getDay() === 1;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      var head = i === 0 ? "Tonight" : (i === 1 ? "Tomorrow" : DAYS[d.getDay()]);
+      b.innerHTML = head + "<small>" + (closed ? "closed" : d.getDate() + " " + MONTHS[d.getMonth()]) + "</small>";
+      if (closed) { b.disabled = true; }
+      b.onclick = function () {
+        state.day = DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+        [].forEach.call(daysEl.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        arm();
+      };
+      daysEl.appendChild(b);
+    })(i);
+  }
+
+  [{ name: "Early sitting", times: ["6:00","6:30","7:00"] },
+   { name: "Late sitting",  times: ["8:00","8:30","9:00"] }].forEach(function (s) {
+    var p = document.createElement("p");
+    p.className = "label"; p.style.marginTop = "var(--s-4)"; p.textContent = s.name;
+    servicesEl.appendChild(p);
+    var row = document.createElement("div");
+    row.className = "chips"; row.style.marginBottom = "var(--s-3)";
+    s.times.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+      b.textContent = t;
+      b.onclick = function () {
+        state.time = t; state.sitting = s.name;
+        [].forEach.call(servicesEl.querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        arm();
+      };
+      row.appendChild(b);
+    });
+    servicesEl.appendChild(row);
+  });
+
+  function arm() { $("#next2").disabled = !(state.day && state.time); }
+
+  function show(n) {
+    [1,2,3,4,5].forEach(function (i) { $("#pane" + i).classList.toggle("on", i === n); });
+    [].forEach.call($("#steps").children, function (s) { s.classList.toggle("on", +s.dataset.step === Math.min(n, 4)); });
+    if (n === 5) window.scrollTo({ top: $("#request").offsetTop - 20, behavior: "smooth" });
+  }
+  $("#next1").onclick = function () { show(2); };
+  $("#next2").onclick = function () { show(3); };
+  [].forEach.call(document.querySelectorAll("[data-back]"), function (b) {
+    b.onclick = function () { show(+b.dataset.back); };
+  });
+  $("#again").onclick = function () { location.reload(); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function fillReview() {
+    var rows = [
+      ["Covers", state.covers + (state.covers === 1 ? " cover" : " covers")],
+      ["Night", state.day],
+      ["Sitting", state.sitting + " at " + state.time],
+      ["Name", $("#name").value.trim()],
+      ["Number", CS.maskPhone($("#phone").value)],
+      ["Note", $("#note").value.trim() || "nothing"]
+    ];
+    $("#review").innerHTML = rows.map(function (r) {
+      return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>";
+    }).join("");
+  }
+
+  $("#check").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { show(3); $("#name").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); return; }
+    fillReview();
+    show(4);
+  };
+
+  $("#cancel").onclick = function () { show(1); };
+
+  function paint(ev) {
+    var pill = $("#pill"), head = $("#statusHead"), body = $("#statusBody");
+    if (ev.status === "confirmed") {
+      pill.className = "pill"; $("#pillText").textContent = "Table held";
+      head.textContent = "Table " + ev.table + ", " + state.time;
+      body.textContent = "Front of house has your table for " + state.covers + ". Give the name " +
+        $("#name").value.trim() + " at the door and they will seat you.";
+    } else if (ev.status === "held") {
+      pill.className = "pill"; $("#pillText").textContent = "Book being checked";
+      head.textContent = "Front of house is checking the book.";
+      body.textContent = ev.note || "The sitting is nearly full. They will come back to you on this page shortly.";
+    } else if (ev.status === "declined") {
+      pill.className = "pill no"; $("#pillText").textContent = "Not this sitting";
+      head.textContent = "The book is full at " + state.time + ".";
+      body.textContent = ev.note || "There is room at the bar, and the early sitting usually has a table. Ask again for another time and it goes straight back on the pass.";
+    }
+  }
+
+  $("#send").onclick = function () {
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    if (name.length < 2) { show(3); $("#name").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 7) { show(3); $("#phone").focus(); return; }
+
+    state.id = CS.ref("CS");
+    $("#ref").textContent = "Reference " + state.id;
+    $("#pill").className = "pill"; $("#pillText").textContent = "On the pass";
+    $("#statusHead").innerHTML = '<span class="spin"></span>Carrying it to the pass&hellip;';
+    $("#statusBody").textContent = "Your request is on its way to front of house.";
+    show(5);
+
+    var request = {
+      t: "request", id: state.id, covers: state.covers, night: state.day,
+      time: state.time, sitting: state.sitting, name: name, phone: CS.maskPhone(phone),
+      note: $("#note").value.trim(), at: Date.now()
+    };
+
+    CS.publish(request).then(function () {
+      $("#statusHead").innerHTML = '<span class="spin"></span>Waiting on the pass&hellip;';
+      $("#statusBody").textContent = "Front of house has it. The answer arrives here in a moment.";
+    }).catch(function () {
+      $("#pill").className = "pill no"; $("#pillText").textContent = "Not sent";
+      $("#statusHead").textContent = "That did not reach the pass.";
+      $("#statusBody").textContent = "The channel is down, not the restaurant. Try once more.";
+    });
+
+    if (!stream) {
+      stream = CS.subscribe(function (ev) {
+        if (ev.t === "status" && ev.id === state.id) paint(ev);
+      });
+    }
+  };
+})();
+</script>
+<script type="module" src="system.js"></script>
+</body>
+</html>
